@@ -22,7 +22,15 @@ jobs:
           gradle-version: '8.9'
 
       - name: Extract source
-        run: unzip -o GPSBridge_Source_QR_Fixed.zip
+        run: |
+          ls -la
+          ZIP=$(find . -type f -iname '*QR*Fixed*.zip' -print -quit)
+          if [ -z "$ZIP" ]; then
+            echo "QR Fixed ZIP file not found"
+            exit 1
+          fi
+          echo "Found: $ZIP"
+          unzip -o "$ZIP"
 
       - name: Build APK
         working-directory: GPSBridge
